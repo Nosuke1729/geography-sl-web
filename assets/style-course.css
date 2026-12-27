@@ -37,3 +37,15 @@ body:has(.media-dialog[open]){overflow:hidden}
 .source-list summary strong{display:block;font-size:.96rem;margin-top:3px}
 .source-list details:target{outline:2px solid currentColor}
 .source-list dd div+div{margin-top:8px}
+.lesson-question,.course-question{color:#234e60;background:#f1f6f7;padding:14px 18px;border-left:3px solid #54899a;font-size:.93rem;line-height:1.85;margin:14px 0 6px}
+.lesson-question{margin:22px 0}
+.lesson-question b,.related-grid small{display:block;font-size:.75rem;color:#346576;letter-spacing:.05em;margin-bottom:4px}
+.article-list>a:only-child{grid-column:1/-1}
+.group-heading>span{white-space:nowrap;margin-left:10px}
+.sidebar summary{line-height:1.65;padding-right:12px;position:relative}
+.sidebar summary:after{position:absolute;right:0;top:0}
+.sidebar details[open] summary{color:#226485}
+.page-toc ol{max-height:60vh;overflow-y:auto}
+.lesson-jumps{display:flex;flex-wrap:wrap;gap:8px}
+.lesson-jumps a{font-size:.82rem;border:1px solid #c9d6db;border-radius:6px;padding:6px 11px}
+.lesson-jumps a:hover{background:#eaf2f6}

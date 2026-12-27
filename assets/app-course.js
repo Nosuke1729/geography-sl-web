@@ -33,10 +33,10 @@ if(results){
   search.focus();
  }else{
   const matches=(window.GEOGRAPHY_ARTICLES||[]).map(article=>{
-   const all=normalize([article.title,article.english,article.summary,...article.terms,article.text].join(' '));
+   const all=normalize([article.group,article.title,article.english,article.summary,...article.terms,article.text].join(' '));
    const title=normalize(article.title+' '+article.terms.join(' '));
    return {article,match:words.every(word=>all.includes(word)),score:words.reduce((total,word)=>total+(title.includes(word)?10:0),0)};
-  }).filter(result=>result.match).sort((a,b)=>b.score-a.score);
+  }).filter(result=>result.match);
   status.textContent=`「${query}」の検索結果 ${matches.length}件`;
   results.innerHTML=matches.length?matches.map(({article})=>`<a href="articles/${article.slug}.html"><span class="eyebrow">${escape(article.group)}</span><h2>${escape(article.title)}</h2><p>${escape(article.summary)}</p><span class="muted">${escape(article.terms.slice(0,4).join(' ・ '))}</span></a>`).join(''):'<p>該当する記事がありません。短い用語や英語表記でも検索できます。</p><a href="glossary.html">用語索引を見る</a>';
  }
