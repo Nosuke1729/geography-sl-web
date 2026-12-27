@@ -32,3 +32,8 @@ figure.source-media{background:#fff;overflow:visible;padding:0;border:1px solid 
 body:has(.media-dialog[open]){overflow:hidden}
 @media(max-width:760px){figure.source-media{margin:24px 0}.source-media .media-open{padding:6px}.source-media figcaption{padding:15px}.expand-label{right:12px;bottom:12px;font-size:.75rem}.source-media .media-title{font-size:.94rem}.media-dialog{max-width:96vw;width:96vw}.media-viewport{max-height:62vh;padding:8px}.media-dialog-caption{padding:14px}.visual-source-list>div{scroll-margin-top:160px}}
 @media print{.expand-label,.media-dialog{display:none}.source-media .media-open{padding:0}.source-media img{max-height:450px}}
+#find-source{display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--muted);border-radius:6px;font:inherit;margin:8px 0}
+#matches{font-size:.82rem;color:var(--muted)}
+.source-list summary strong{display:block;font-size:.96rem;margin-top:3px}
+.source-list details:target{outline:2px solid currentColor}
+.source-list dd div+div{margin-top:8px}

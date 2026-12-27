@@ -103,3 +103,18 @@ if(mediaDialog&&typeof mediaDialog.showModal==='function'){
   caption.replaceChildren();
  });
 }
+const sourceSearch=document.querySelector('#find-source');
+if(sourceSearch){
+ const rows=[...document.querySelectorAll('.source-list details')];
+ const normalize=text=>text.normalize('NFKC').toLowerCase();
+ function filterSources(){
+  const terms=normalize(sourceSearch.value).trim().split(/\s+/);
+  for(const row of rows)row.hidden=!terms.every(t=>normalize(row.textContent).includes(t));
+  document.querySelector('#matches').textContent=rows.filter(r=>!r.hidden).length+'件 / 全'+rows.length+'件';
+ }
+ sourceSearch.addEventListener('input',filterSources);
+ window.addEventListener('hashchange',()=>{
+  const row=document.getElementById(location.hash.slice(1));
+  if(row?.hidden){sourceSearch.value='';filterSources();row.scrollIntoView()}
+ });
+}
