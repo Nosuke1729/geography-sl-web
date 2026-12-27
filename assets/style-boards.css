@@ -62,3 +62,17 @@ body:has(.media-dialog[open]){overflow:hidden}
 .references li{scroll-margin-top:135px}
 .references li:target{background:#e8f4f4;outline:3px solid #e8f4f4}
 @media(max-width:600px){.lesson-diagram .media-open{padding:7px}.media-viewport{padding:5px}.media-dialog-caption{padding:12px}}
+.photo-strip{margin:24px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.photo-strip.pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.article-body .lesson-photo{border:1px solid var(--line);padding:0;margin:0;overflow:hidden;border-radius:10px;background:#fff}
+.lesson-photo .media-open{display:block;position:relative;cursor:zoom-in;background:#edf4f6}
+.lesson-photo .media-open span{position:absolute;bottom:10px;right:10px;background:#133341e6;color:white;border-radius:20px;padding:4px 12px;font-size:.78rem}
+.lesson-photo .media-open img{display:block;width:100%;height:auto;min-width:0;max-height:570px;object-fit:contain}
+.lesson-photo figcaption{position:static;padding:14px 16px;margin:0;font-size:.85rem;line-height:1.7;color:#354e58}
+.lesson-photo figcaption b{display:block;font-size:1rem}
+.lesson-photo small,.media-dialog-caption small{display:block;color:#536b74;margin:3px 0}
+.lesson-photo figcaption a,.media-dialog-caption a{display:block;font-size:.76rem;margin-top:8px;overflow-wrap:anywhere}
+.references summary{cursor:pointer;color:#325a6b;padding:12px 0}
+.references ul{padding-left:20px;line-height:1.6;font-size:.87rem}
+.references details{border-top:1px solid var(--line)}
+@media(max-width:560px){.photo-strip.pair{grid-template-columns:minmax(0,1fr)}}
