@@ -82,11 +82,11 @@ if(mediaDialog&&typeof mediaDialog.showModal==='function'){
   link.addEventListener('click',event=>{
    event.preventDefault();
    const thumbnail=link.querySelector('img');
-   expandedImage.src=link.href;
+   expandedImage.src=thumbnail.src;
    expandedImage.alt=thumbnail.alt;
    caption.innerHTML=link.closest('figure').querySelector('figcaption').innerHTML;
    viewport.classList.remove('original-size');
-   zoom.textContent='原寸表示';
+   zoom.textContent='拡大表示';
    zoom.setAttribute('aria-pressed','false');
    mediaDialog.showModal();
    viewport.scrollTo(0,0);
@@ -95,26 +95,12 @@ if(mediaDialog&&typeof mediaDialog.showModal==='function'){
  zoom.addEventListener('click',()=>{
   const original=zoom.getAttribute('aria-pressed')!=='true';
   zoom.setAttribute('aria-pressed',String(original));
-  zoom.textContent=original?'全体表示':'原寸表示';
+  zoom.textContent=original?'全体表示':'拡大表示';
   viewport.classList.toggle('original-size',original);
+  viewport.scrollTo(0,0);
  });
  mediaDialog.addEventListener('close',()=>{
   expandedImage.removeAttribute('src');
   caption.replaceChildren();
- });
-}
-const sourceSearch=document.querySelector('#find-source');
-if(sourceSearch){
- const rows=[...document.querySelectorAll('.source-list details')];
- const normalize=text=>text.normalize('NFKC').toLowerCase();
- function filterSources(){
-  const terms=normalize(sourceSearch.value).trim().split(/\s+/);
-  for(const row of rows)row.hidden=!terms.every(t=>normalize(row.textContent).includes(t));
-  document.querySelector('#matches').textContent=rows.filter(r=>!r.hidden).length+'件 / 全'+rows.length+'件';
- }
- sourceSearch.addEventListener('input',filterSources);
- window.addEventListener('hashchange',()=>{
-  const row=document.getElementById(location.hash.slice(1));
-  if(row?.hidden){sourceSearch.value='';filterSources();row.scrollIntoView()}
  });
 }
